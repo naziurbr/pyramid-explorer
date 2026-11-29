@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-obsidian: #11100e;
+  --color-charcoal: #1c1915;
+  --color-gold: #c69b50;
+  --color-sandstone: #d4b98c;
+  --color-desert: #e6d3b2;
+  --color-bronze: #80633d;
+  --color-warmwhite: #f4efe6;
+}
+
+html {
+  background-color: #11100e;
+  color: #f4efe6;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #11100e;
+  color: #f4efe6;
+  overflow-x: hidden;
+  selection-background-color: #c69b50;
+}
+
+::selection {
+  background-color: rgba(198, 155, 80, 0.32);
+  color: #f4efe6;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #c69b50;
+  outline-offset: 3px;
+}
+
+/* Custom subtle museum scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #11100e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #352d23;
+  border-radius: 4px;
+  border: 1px solid rgba(198, 155, 80, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #80633d;
+}
+
+/* Subtle archival stone grain overlay */
+.stone-grain {
+  background-image: radial-gradient(rgba(230, 211, 178, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Torn-edge ancient papyrus strip */
+.papyrus-strip {
+  background: linear-gradient(135deg, #efe2c6 0%, #dec499 100%);
+  color: #16130f;
+  clip-path: polygon(
+    1% 4%,
+    98.5% 0%,
+    100% 34%,
+    99% 69%,
+    100% 96%,
+    2% 100%,
+    0% 71%,
+    1.2% 35%
+  );
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Pennant swallowtail era flag */
+.era-pennant {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14% 50%);
+}
+
+/* Museum bronze-gold portrait frame */
+.museum-portrait-frame {
+  background: linear-gradient(
+    145deg,
+    rgba(198, 155, 80, 0.55) 0%,
+    rgba(128, 99, 61, 0.28) 48%,
+    rgba(198, 155, 80, 0.65) 100%
+  );
+  box-shadow:
+    0 30px 65px -15px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(244, 239, 230, 0.22);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #c69b50;
+  animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
